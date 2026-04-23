@@ -89,51 +89,15 @@ export const complaintReviewStandards = [
 
 export const taagHeroBackgroundImages: TaagVisualAsset[] = [
   {
-    src: "/images/gallery/00.jpg",
-    alt: "TAAG representatives gathered at a formal association event in Gujranwala.",
-    title: "Association event",
-    imageClassName: "object-center",
+    src: "/images/gallery/hero-1.webp",
+    alt: "TAAG representatives with Gujranwala Police officials after the memorandum of understanding signing.",
+    title: "Gujranwala Police MOU",
+    imageClassName: "object-[center_45%]",
   },
   {
-    src: "/images/gallery/02.jpg",
-    alt: "TAAG members and visiting participants gathered outside a formal meeting venue.",
-    title: "Association presence",
-    imageClassName: "object-center",
-  },
-  {
-    src: "/images/gallery/03.jpg",
-    alt: "TAAG representatives in a formal coordination meeting with a local public official.",
-    title: "Institutional coordination",
-    imageClassName: "object-[center_24%]",
-  },
-  {
-    src: "/images/gallery/06.jpg",
-    alt: "TAAG office-bearers standing in a formal outdoor group portrait outside an association venue.",
-    title: "Leadership identity",
-    imageClassName: "object-[center_28%]",
-  },
-  {
-    src: "/images/gallery/08.jpg",
-    alt: "TAAG representatives and members gathered outside Gujranwala Business Centre.",
-    title: "Trade community",
-    imageClassName: "object-center",
-  },
-  {
-    src: "/images/gallery/09.jpg",
-    alt: "TAAG members assembled at an official association gathering in Gujranwala.",
-    title: "Member assembly",
-    imageClassName: "object-[center_30%]",
-  },
-  {
-    src: "/images/gallery/11.jpg",
-    alt: "TAAG office-bearers standing in a formal outdoor line-up before an association gathering.",
-    title: "Visible leadership",
-    imageClassName: "object-[center_35%]",
-  },
-  {
-    src: "/images/gallery/12.jpg",
-    alt: "TAAG members and association representatives assembled in a formal indoor meeting setting.",
-    title: "Professional continuity",
-    imageClassName: "object-[center_24%]",
+    src: "/images/gallery/hero-2.webp",
+    alt: "TAAG and Gujranwala Police representatives signing memorandum of understanding documents.",
+    title: "MOU signing",
+    imageClassName: "object-[center_42%]",
   },
 ];

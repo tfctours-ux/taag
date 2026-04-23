@@ -33,6 +33,8 @@ type PublicationSeed = {
   city?: string;
   date?: string;
   language?: PublicationItem["language"];
+  summaryUr?: string;
+  summaryEn?: string;
   notes?: string;
 };
 
@@ -73,7 +75,7 @@ const createPublication = (
   altFocus: string,
   seed: PublicationSeed,
 ): PublicationItem => ({
-  id: seed.imageFile.replace(/\.jpg$/i, ""),
+  id: seed.imageFile.replace(/\.(jpg|jpeg|png|webp)$/i, ""),
   publicationName: seed.publicationName,
   edition: seed.edition,
   city: seed.city,
@@ -87,6 +89,8 @@ const createPublication = (
     },
     altFocus,
   ),
+  summaryUr: seed.summaryUr,
+  summaryEn: seed.summaryEn,
   notes: seed.notes,
 });
 
@@ -110,6 +114,63 @@ const createTopic = ({
 };
 
 export const mediaCoverageTopics: MediaTopic[] = [
+  createTopic({
+    slug: "gujranwala-police-mou",
+    title: "TAAG memorandum of understanding with Gujranwala Police",
+    shortTitle: "Gujranwala Police MOU",
+    date: "2026-04-18",
+    category: "institutional-coordination",
+    summary:
+      "This topic groups April 2026 coverage and supporting source material documenting TAAG's meeting with Gujranwala Police and the signing of a memorandum of understanding. Across the coverage, the agreement is framed as a coordination step around traveler facilitation, security cooperation, and a 10 percent concession for police personnel and their families across TAAG member services.",
+    importance:
+      "The set combines newspaper reporting with the related official police visual, making it a stronger institutional record than a standard statement-only media cluster.",
+    tags: [
+      "taag",
+      "media coverage",
+      "gujranwala police",
+      "mou",
+      "institutional coordination",
+      "traveler facilitation",
+      "security cooperation",
+    ],
+    altFocus:
+      "TAAG's memorandum of understanding with Gujranwala Police covering coordination, traveler facilitation, and a 10 percent service concession for police personnel and their families",
+    publications: [
+      {
+        imageFile: "jang-ikhbar-taag-gujranwala-police-mou-2026-04-18.webp",
+        publicationName: "Jang Ikhbar",
+        city: "Lahore",
+        summaryEn:
+          "Jang Ikhbar reports TAAG's meeting with Gujranwala Police and presents the signed MOU as a step toward stronger coordination, traveler facilitation, and a 10 percent service concession for police personnel and their families.",
+        summaryUr:
+          "جنگ اخبار نے ٹی اے اے جی اور گوجرانوالہ پولیس کے درمیان ملاقات اور مفاہمتی یادداشت کو بہتر رابطے، سفری سہولت کاری، اور پولیس اہلکاروں و ان کے اہل خانہ کے لیے 10 فیصد رعایت کے اقدام کے طور پر پیش کیا۔",
+        notes:
+          "The visible masthead includes Lahore and Karachi references; Lahore is used here because it is the clearest city label in the scan.",
+      },
+      {
+        imageFile:
+          "gujranwala-voice-taag-gujranwala-police-mou-2026-04-18.webp",
+        publicationName: "Gujranwala Voice",
+        city: "Gujranwala",
+        summaryEn:
+          "Gujranwala Voice covers the TAAG delegation's meeting with Gujranwala Police, highlighting the signed MOU and the reported 10 percent concession across TAAG member services for police personnel and their families.",
+        summaryUr:
+          "گوجرانوالہ وائس نے ٹی اے اے جی کے وفد اور گوجرانوالہ پولیس کی ملاقات کو مفاہمتی یادداشت اور پولیس اہلکاروں و ان کے اہل خانہ کے لیے ٹی اے اے جی ممبر سروسز میں 10 فیصد رعایت کے تناظر میں نمایاں کیا۔",
+      },
+      {
+        imageFile: "gujranwala-police-taag-gujranwala-police-mou.webp",
+        publicationName: "Gujranwala Police",
+        city: "Gujranwala",
+        language: "mixed",
+        summaryEn:
+          "This official Gujranwala Police announcement card visually records the same MOU, pairing event photographs with the agreement document and the stated 10 percent concession for police personnel and their families.",
+        summaryUr:
+          "یہ گوجرانوالہ پولیس کا سرکاری اعلانیہ کارڈ اسی مفاہمتی یادداشت کو تصویری انداز میں محفوظ کرتا ہے، جس میں تصویری جھلکیاں، معاہدے کی نقل، اور پولیس اہلکاروں و ان کے اہل خانہ کے لیے 10 فیصد رعایت کا ذکر شامل ہے۔",
+        notes:
+          "This is an official Gujranwala Police visual rather than a newspaper clipping. The card itself does not show a clear date, so it is grouped under the dated April 18, 2026 coverage set.",
+      },
+    ],
+  }),
   createTopic({
     slug: "petroleum-pricing-statement",
     title: "TAAG statement on petroleum products pricing",
@@ -935,6 +996,60 @@ export function getFeaturedMediaTopics(limit = 3) {
   );
 
   return [...featured, ...remainingTopics].slice(0, limit);
+}
+
+const getPublicationTime = (
+  publication: PublicationItem,
+  topic: MediaTopic,
+  topicIndex: number,
+  publicationIndex: number,
+) => ({
+  time: Date.parse(publication.date ?? topic.date ?? "1900-01-01"),
+  topicIndex,
+  publicationIndex,
+});
+
+export function getLatestMediaTopic() {
+  const latest = mediaCoverageTopics
+    .flatMap((topic, topicIndex) =>
+      topic.publications.map((publication, publicationIndex) => ({
+        publication,
+        topic,
+        ...getPublicationTime(publication, topic, topicIndex, publicationIndex),
+      })),
+    )
+    .sort((a, b) => {
+      if (b.time !== a.time) return b.time - a.time;
+      if (a.topicIndex !== b.topicIndex) return a.topicIndex - b.topicIndex;
+
+      return a.publicationIndex - b.publicationIndex;
+    })[0];
+
+  if (!latest) return undefined;
+
+  return {
+    ...latest.topic,
+    featuredImage: latest.publication.image,
+    publications: [
+      latest.publication,
+      ...latest.topic.publications.filter(
+        (publication) => publication.id !== latest.publication.id,
+      ),
+    ],
+  };
+}
+
+export function getHomepageMediaTopics(limit = 3) {
+  const latestTopic = getLatestMediaTopic();
+  const featuredTopics = getFeaturedMediaTopics(limit);
+  const topics = latestTopic
+    ? [
+        latestTopic,
+        ...featuredTopics.filter((topic) => topic.slug !== latestTopic.slug),
+      ]
+    : featuredTopics;
+
+  return topics.slice(0, limit);
 }
 
 export function getAllMediaPublications() {

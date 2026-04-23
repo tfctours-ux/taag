@@ -12,7 +12,7 @@ import { CTASection } from "@/components/cta-section";
 import { PageContainer } from "@/components/page-container";
 import { SectionHeading } from "@/components/section-heading";
 import { ServiceCard } from "@/components/service-card";
-import { getFeaturedMediaTopics } from "@/lib/media-coverage";
+import { getHomepageMediaTopics } from "@/lib/media-coverage";
 import { buildMetadata, getWebPageSchema } from "@/lib/seo";
 import { pageGeoQuestions, pageGeoSummaries } from "@/lib/geo-content";
 import {
@@ -128,7 +128,7 @@ export default function HomePage() {
     (d) => d.slug === "customer-complain",
   );
   const homeSummary = pageGeoSummaries.home;
-  const featuredMediaTopics = getFeaturedMediaTopics(3);
+  const featuredMediaTopics = getHomepageMediaTopics(3);
 
   return (
     <main id="main-content" tabIndex={-1}>
@@ -308,9 +308,9 @@ export default function HomePage() {
         <PageContainer>
           <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
             <SectionHeading
-              eyebrow="Featured media coverage"
-              title="TAAG's public statements, meetings, and trade positions are preserved through a documented media archive."
-              description="Featured dossiers group verified press coverage around a single matter so visitors can review the association's public record in context."
+              eyebrow="Latest media coverage"
+              title="TAAG's newest publication record appears first, followed by featured public statements, meetings, and trade positions."
+              description="The homepage automatically prioritizes the latest dated publication from the media archive, then keeps the remaining featured dossiers available for context."
             />
             <Link
               href="/media-coverage"
